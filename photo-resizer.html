@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Photo Resizer - Varunji Edit</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#fff;color:#222}
+header{padding:20px;border-bottom:1px solid #eee}
+header a{font-size:25px;font-weight:bold;color:#f47721;text-decoration:none}
+main{max-width:460px;margin:auto;padding:20px}
+label{display:block;font-weight:bold;margin:16px 0 6px}
+input{width:100%;padding:12px;font-size:16px;border:1px solid #ccc;border-radius:8px}
+.row{display:flex;gap:12px}
+.row div{flex:1}
+.check{font-weight:normal}
+.check input{width:auto;margin-right:8px}
+button{width:100%;padding:14px;margin-top:18px;border:0;border-radius:8px;background:#f47721;color:#fff;font-size:17px}
+button:disabled{opacity:.5}
+img{max-width:100%;margin-top:16px;border:1px solid #eee}
+#msg{color:#555}
+</style>
+</head>
+<body>
+<header><a href="index.html">Varunji Edit</a></header>
+<main>
+ <h1>📸 Photo Resizer</h1>
+ <p>आपकी फ़ोटो फ़ोन में ही रहती है, कहीं अपलोड नहीं होती।</p>
+
+ <label for="file">फ़ोटो चुनें</label>
+ <input type="file" id="file" accept="image/*">
+
+ <div class="row">
+  <div><label for="w">चौड़ाई (px)</label><input type="number" id="w" min="1" max="6000"></div>
+  <div><label for="h">ऊँचाई (px)</label><input type="number" id="h" min="1" max="6000"></div>
+ </div>
+ <label class="check"><input type="checkbox" id="lock" checked>अनुपात बराबर रखें</label>
+
+ <button id="go" disabled>साइज़ बदलें</button>
+ <p id="msg" role="status"></p>
+ <img id="preview" alt="बदली हुई फ़ोटो" hidden>
+ <a id="down" download="resized.jpg" hidden><button>डाउनलोड करें</button></a>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const img = new Image();
+let ratio = 1;
+
+function reset(){ $('preview').hidden = true; $('down').hidden = true; $('msg').textContent = ''; }
+
+$('file').onchange = e => {
+ const f = e.target.files[0];
+ reset();
+ $('go').disabled = true;
+ if(!f) return;
+ img.src = URL.createObjectURL(f);
+};
+
+img.onload = () => {
+ ratio = img.naturalWidth / img.naturalHeight;
+ $('w').value = img.naturalWidth;
+ $('h').value = img.naturalHeight;
+ $('go').disabled = false;
+ $('msg').textContent = 'असली साइज़: ' + img.naturalWidth + ' × ' + img.naturalHeight;
+};
+img.onerror = () => $('msg').textContent = 'यह फ़ोटो नहीं खुली। JPG या PNG फ़ोटो चुनें।';
+
+$('w').oninput = () => { if($('lock').checked) $('h').value = Math.round($('w').value / ratio) || ''; };
+$('h').oninput = () => { if($('lock').checked) $('w').value = Math.round($('h').value * ratio) || ''; };
+
+$('go').onclick = () => {
+ const w = Math.round($('w').value), h = Math.round($('h').value);
+ reset();
+ if(!(w >= 1 && h >= 1 && w <= 6000 && h <= 6000)){
+  $('msg').textContent = 'चौड़ाई और ऊँचाई 1 से 6000 के बीच रखें।';
+  return;
+ }
+ const c = document.createElement('canvas');
+ c.width = w; c.height = h;
+ const x = c.getContext('2d');
+ x.fillStyle = '#fff';
+ x.fillRect(0, 0, w, h);
+ x.drawImage(img, 0, 0, w, h);
+ const url = c.toDataURL('image/jpeg', 0.92);
+ $('preview').src = url;
+ $('down').href = url;
+ $('preview').hidden = false;
+ $('down').hidden = false;
+ $('msg').textContent = 'तैयार: ' + w + ' × ' + h;
+};
+</script>
+</body>
+</html>
