@@ -6,67 +6,40 @@
 <title>Varunji Edit</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#fff;
- color:#222;
-}
-header{
- background:white;
- padding:20px;
- border-bottom:1px solid #eee;
- display:flex;
- justify-content:space-between;
- align-items:center;
-}
+body{margin:0;font-family:Arial,sans-serif;background:#fff;color:#222}
+header{background:white;padding:20px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center}
 .logo{font-size:25px;font-weight:bold;color:#f47721}
-.hero{
- text-align:center;
- padding:65px 20px;
- background:#fff7f0;
-}
+details{position:relative}
+summary{list-style:none;cursor:pointer;font-size:26px;padding:4px 10px}
+summary::-webkit-details-marker{display:none}
+nav{position:absolute;right:0;top:44px;width:200px;background:#fff;border:1px solid #eee;border-radius:10px;box-shadow:0 6px 20px #0002;z-index:5}
+nav a{display:block;padding:14px 18px;color:#222;text-decoration:none}
+.hero{text-align:center;padding:65px 20px;background:#fff7f0}
 h1{font-size:36px;color:#222}
 h1 span{color:#f47721}
 .hero p{color:#666}
-.btn{
- display:inline-block;
- background:#f47721;
- color:white;
- padding:13px 25px;
- border-radius:8px;
- text-decoration:none;
- margin-top:15px;
-}
+.btn{display:inline-block;background:#f47721;color:white;padding:13px 25px;border-radius:8px;text-decoration:none;margin-top:15px}
 section{padding:30px 18px}
 h2{text-align:center}
-.cards{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
- gap:18px;
-}
-.card{
- padding:25px;
- border:1px solid #eee;
- border-radius:14px;
- box-shadow:0 4px 15px #0000000d;
- text-align:center;
-}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{padding:25px;border:1px solid #eee;border-radius:14px;box-shadow:0 4px 15px #0000000d;text-align:center}
 .card h3{color:#f47721}
 .card a{color:#f47721;text-decoration:none;font-weight:bold}
-footer{
- background:#222;
- color:white;
- text-align:center;
- padding:25px;
-}
+footer{background:#222;color:white;text-align:center;padding:25px}
 </style>
 </head>
 <body>
 
 <header>
  <div class="logo">Varunji Edit</div>
- <div>☰</div>
+ <details id="menu">
+  <summary aria-label="मेनू">☰</summary>
+  <nav>
+   <a href="index.html">Home</a>
+   <a href="#tools">Tools</a>
+   <a href="photo-resizer.html">Photo Resizer</a>
+  </nav>
+ </details>
 </header>
 
 <div class="hero">
@@ -78,6 +51,12 @@ footer{
 <section id="tools">
  <h2>Our Creator Tools</h2>
  <div class="cards">
+
+  <div class="card">
+   <h3>🖼️ Photo Resizer</h3>
+   <p>फ़ोटो का साइज़ बदलें।</p>
+   <a href="photo-resizer.html">Open Tool →</a>
+  </div>
 
   <div class="card">
    <h3>🎬 Video Editing</h3>
@@ -103,7 +82,7 @@ footer{
    <a href="https://studio.youtube.com/">Open Tool →</a>
   </div>
 
-  <div class="card"><div class="card"> <h3>🖼️Photo Resizer</h3><p>फ़ोटो का साइज़ बदलें।</p> <a href="photo-resizer.html">Open Tool → </div>
+  <div class="card">
    <h3>📱 Instagram</h3>
    <p>Visit Instagram.</p>
    <a href="https://www.instagram.com/">Open Tool →</a>
@@ -117,5 +96,8 @@ footer{
  <p>Made for Creators ❤️</p>
 </footer>
 
+<script>
+document.querySelectorAll('#menu a').forEach(a => a.onclick = () => document.getElementById('menu').open = false);
+</script>
 </body>
 </html>
